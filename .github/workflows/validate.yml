@@ -22,6 +22,6 @@ jobs:
         with:
           node-version: 24
       - name: Presets
-        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict base.json default.json go-library.json
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict base.json default.json go-library.json automerge.json
       - name: This repository's own config
         run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict
