@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The least every repository shares: Renovate's recommended config, with schedules read in Berlin time",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Berlin"
+}

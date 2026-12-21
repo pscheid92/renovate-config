@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "For a Go library, on top of the default",
+  "extends": [
+    "github>pscheid92/renovate-config"
+  ],
+  "customManagers": [
+    {
+      "description": "Tools started with go run, where the command line names the version (go run golang.org/x/vuln/cmd/govulncheck@v1.1.4); @latest is left alone",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)(justfile|Makefile)$/",
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "go run (?<depName>(?:github\\.com/[^/]+|golang\\.org/x)/[^/]+)/cmd/\\S+@(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "go"
+    },
+    {
+      "description": "The golangci-lint version a workflow passes to the action that installs it, kept in GOLANGCI_LINT_VERSION",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "GOLANGCI_LINT_VERSION: (?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "golangci/golangci-lint",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The go directive is the oldest Go a user of the library needs, and CI tests the versions in its matrix; raising it is a decision, not a routine update",
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "enabled": false
+    }
+  ]
+}

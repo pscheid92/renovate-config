@@ -1,0 +1,27 @@
+# Every repository that extends these presets picks up a change to main at its
+# next Renovate run, without a pull request of its own, so main must only ever
+# hold presets Renovate accepts.
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      RENOVATE_VERSION: 45.47.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Presets
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict base.json default.json go-library.json
+      - name: This repository's own config
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict

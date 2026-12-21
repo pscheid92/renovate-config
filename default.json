@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The default for a repository: actions pinned to their commits, and one batch of pull requests a week, with everything that isn't a major update in one of them",
+  "extends": [
+    "github>pscheid92/renovate-config:base",
+    "helpers:pinGitHubActionDigests",
+    "schedule:weekly",
+    "group:allNonMajor"
+  ]
+}
