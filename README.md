@@ -4,7 +4,7 @@ Shared [Renovate](https://docs.renovatebot.com/) presets for my repositories.
 
 | Preset | Use it as | What it adds |
 |---|---|---|
-| [`base.json`](base.json) | `github>pscheid92/renovate-config:base` | `config:recommended`, schedules in Europe/Berlin time |
+| [`base.json`](base.json) | `github>pscheid92/renovate-config:base` | `config:recommended`, schedules in Europe/Berlin time, pull requests assigned to pscheid92 |
 | [`default.json`](default.json) | `github>pscheid92/renovate-config` | `base`, GitHub Actions pinned to commits, a weekly schedule, all non-major updates in one pull request |
 | [`go-library.json`](go-library.json) | `github>pscheid92/renovate-config:go-library` | `default`, no updates of the `go` directive, updates for `go run …@vX.Y.Z` tools and `GOLANGCI_LINT_VERSION` |
 
